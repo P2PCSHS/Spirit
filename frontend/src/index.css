@@ -1,19 +1,85 @@
-:root {
-  font-family: system-ui, sans-serif;
-  color-scheme: light dark;
-}
-
-body {
-  margin: 0;
-  display: grid;
-  place-items: center;
+/* Overall page structure: */
+.dashboard {
   min-height: 100vh;
+  background-color: #123262;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+  color: white;
 }
 
-main {
-  text-align: center;
+/* Header */
+
+.header {
+  background-color:#172d50 ;
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  margin-bottom: 30px;
 }
 
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.header p {
+  margin-bottom: 0;
+  color: #cbd5e1;
+}
+
+/* Leaderboard */
+.leaderboard {
+  max-width: 700px;
+}
+
+.leaderboard h2 {
+  margin-bottom: 20px;
+}
+
+.grade-card {
+  background-color: #172d50;
+  padding: 20px;
+  border-radius: 10px;
+  border-color: white;
+  border-width: 8px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.grade-card h3 {
+  margin: 0 0 6px 0;
+}
+
+.grade-card p {
+  margin: 0;
+  color: #64748b;
+}
+/* First place */
+.first-place {
+  border: 2px solid #eab308;
+  background-color: #f2efe3;
+  color: #123262
+}
+
+.leader-label {
+  background-color: #eab308;
+  color: #422006;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Backend Status Message */
+.backend-status {
+  margin-top: 30px;
+  font-size: 14px;
+  color: #64748b;
+}
+  /* Error Message */
 .error {
   color: #c0392b;
 }
