@@ -36,7 +36,7 @@ function App() {
     <main className="dashboard">
       <header className="header">
         <h1>School Spirit Tracker</h1>
-        <p>Track you grade's spirit points!</p>
+        <p>Track your grade's spirit points!</p>
       </header>
 
       <section className="leaderboard">
