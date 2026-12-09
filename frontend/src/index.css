@@ -5,6 +5,7 @@
   padding: 40px;
   font-family: Arial, sans-serif;
   color: white;
+
 }
 
 .header,
@@ -75,6 +76,10 @@
   color: #172d48;
 }
 
+.first-place p {
+  color: #334155;
+}
+
 .leader-label {
   background-color: #eab308;
   color: #422006;
@@ -98,6 +103,26 @@
 .recent-points {
   margin: 30px auto;
   max-width: 700px;
+}
+
+/* GRADE callout (pretty much your grade's section showing points until first place */
+.my-grade {
+  background-color: #172d48;
+  border: 1px solid #2b4564;
+  border-left: 4px solid #eab308; /* Highlight with a different color */
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.my-grade p {
+  margin: 0;
+  font-size: 16px;
+  color: #c5d3e3;
+}
+
+.my-grade strong {
+  color: #ffffff; 
 }
 
 .activity-card {

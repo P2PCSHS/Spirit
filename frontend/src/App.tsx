@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getHello } from './api'
 
 type Status = 'loading' | 'ok' | 'error'
+
 /* temporary data for leaderboard, to be replaced with backend data later */
 const leaderboard = [
   { grade: 'Seniors', points: 1250 },
@@ -32,6 +33,11 @@ function App() {
   }, [])
   const rankedLeaderboard = [...leaderboard].sort((a, b) => b.points - a.points)
 
+  const myGrade = 'Juniors'
+  const myPoints = leaderboard.find((grade) => grade.grade === myGrade)?.points || 0
+  const firstPlacePoints = rankedLeaderboard[0].points
+  const pointsNeeded = firstPlacePoints - myPoints
+
   return (
     <main className="dashboard">
       <header className="header">
@@ -41,6 +47,14 @@ function App() {
 
       <section className="leaderboard">
         <h2>Current Leaderboard</h2>
+        <div className = "my-grade">
+          <p>
+            <strong>{myGrade}:</strong> You have {myPoints} points. {' '}.
+            {pointsNeeded > 0
+              ? `You need ${pointsNeeded} more points to reach first place!`
+              : 'Congratulations! You are in first place!'}   
+          </p>
+        </div>
 
         {rankedLeaderboard.map((grade, index) => (
           <div className={`grade-card ${index === 0 ? 'first-place' : ''}`} key={grade.grade}>
