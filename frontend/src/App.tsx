@@ -7,7 +7,7 @@ const leaderboard = [
   { grade: 'Seniors', points: 9999 },
   { grade: 'Juniors', points: 106 },
   { grade: 'Sophomores', points: 75 },
-  { grade: 'Freshmen', points: 4 }
+  { grade: 'Freshmen', points: 4 },
 ]
 
 /* temporary data for recent points, to be replaced with backend data later */
@@ -33,8 +33,8 @@ function App() {
   const rankedLeaderboard = [...leaderboard].sort((a, b) => b.points - a.points)
 
   return (
-    <main className = "dashboard">
-      <header className = "header">
+    <main className="dashboard">
+      <header className="header">
         <h1>Peak to Peak HS Class Spirit Leaderboard</h1>
         <p>Track who's in the lead!</p>
       </header>
