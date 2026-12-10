@@ -112,6 +112,17 @@
   margin-bottom: 10px;
 }
 
+/* Google sign-in */
+.google-sign-in {
+  max-width: 400px;
+  margin: 30px auto;
+  text-align: center;
+}
+
+.google-sign-in-button {
+  min-height: 44px;
+}
+
 /* smaller screens attempt */
 @media (max-width: 600px) {
   .activity-card {
