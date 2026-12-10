@@ -7,7 +7,9 @@
   color: rgb(49, 85, 148); /* Grade level text (Seniors, Juniors, etc)*/
 }
 
-.header, .leaderboard, .backend-status {
+.header,
+.leaderboard,
+.backend-status {
   max-width: 960px;
   margin: 0 auto;
 }
@@ -53,7 +55,7 @@
   padding: 20px;
   border-radius: 14px;
   padding: 20px;
-  
+
   margin-bottom: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
@@ -88,7 +90,7 @@
   font-size: 14px;
   color: #64748b;
 }
-  /* Error Message */
+/* Error Message */
 .error {
   color: #c0392b;
 }
@@ -117,7 +119,7 @@
   }
   .dashboard {
     padding: 20px;
-  }   
+  }
   .header {
     padding: 24px;
   }
@@ -126,5 +128,3 @@
     font-size: 30px;
   }
 }
-
-
