@@ -1,10 +1,10 @@
 /* Overall page structure: */
 .dashboard {
   min-height: 100vh;
-  background-color: #123262;
+  background-color  : #F0F1F2;
   padding: 40px;
   font-family: Arial, sans-serif;
-  color: white;
+  color: rgb(49, 85, 148); /* Grade level text (Seniors, Juniors, etc)*/
 }
 
 .header,
@@ -17,10 +17,10 @@
 /* Header */
 
 .header {
-  background-color: #172d50;
-  color: white;
+  background-color:#3F5B94 ; /* SCHOOL SPIRIT TRACKER BG COLOR*/
+  color: #F0F1F2;
   padding: 32px;
-  border: 1px solid #2b4564;
+  border: 3px solid #000000;
   border-radius: 12px;
   margin-bottom: 30px;
 }
@@ -50,8 +50,8 @@
   align-items: center;
   gap: 16px;
 
-  border: 1px solid #2b4564;
-  background: #172d48;
+  border: 2px solid #2b4564;
+  background: #DEE4E9;
   padding: 20px;
   border-radius: 14px;
   padding: 20px;
@@ -66,13 +66,13 @@
 
 .grade-card p {
   margin: 0;
-  color: #c5d3e3;
+  color: #315796; /*point total color */
 }
 /* First place */
 .first-place {
-  border: 2px solid #eab308;
+  border: 2px solid #d29e02; /*Gold highlight on SENIORS!!!!!*/
   background-color: #f2efe3;
-  color: #172d48;
+  color: #000000
 }
 
 .leader-label {
@@ -105,9 +105,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px;
-
-  background-color: #172d48;
-  border: 1px solid #2b4564;
+  
+  background-color: #dee4e9;
+  border: 1px solid #2F3675;
   border-radius: 12px;
   margin-bottom: 10px;
 }
