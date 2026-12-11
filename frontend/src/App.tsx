@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getHello } from './api'
 
 type Status = 'loading' | 'ok' | 'error'
+
 /* temporary data for leaderboard, to be replaced with backend data later */
 const leaderboard = [
   { grade: 'Seniors', points: 9999 },
@@ -30,49 +31,75 @@ function App() {
       })
       .catch(() => setStatus('error'))
   }, [])
+
   const rankedLeaderboard = [...leaderboard].sort((a, b) => b.points - a.points)
 
   return (
-    <main className="dashboard">
-      <header className="header">
-        <h1>Peak to Peak HS Class Spirit Leaderboard</h1>
-        <p>Track who's in the lead!</p>
+    <main className="min-h-screen bg-[#f0f1f2] p-5 font-sans text-[#315594] sm:p-10">
+      <header className="mx-auto mb-8 max-w-5xl rounded-xl border-2 border-black bg-[#3f5b94] p-6 text-[#f0f1f2] sm:p-8">
+        <h1 className="mb-4 text-3xl font-bold sm:text-4xl">
+          Peak to Peak HS Class Spirit Leaderboard
+        </h1>
+        <p className="text-[#c5d3e3]">Track who&apos;s in the lead!</p>
       </header>
 
-      <section className="leaderboard">
-        <h2>Current Leaderboard</h2>
+      <section className="mx-auto max-w-3xl">
+        <h2 className="mb-4 text-2xl font-bold">Current Leaderboard</h2>
 
-        {rankedLeaderboard.map((grade, index) => (
-          <div className={`grade-card ${index === 0 ? 'first-place' : ''}`} key={grade.grade}>
-            <div>
-              <h3>
-                {index + 1}. {grade.grade}
-              </h3>
-              <p>{grade.points.toLocaleString()} points</p>
+        <div className="space-y-3">
+          {rankedLeaderboard.map((entry, index) => {
+            const isFirstPlace = index === 0
+
+            return (
+              <div
+                key={entry.grade}
+                className={`flex items-center justify-between gap-4 rounded-2xl border-2 p-5 shadow-sm ${
+                  isFirstPlace
+                    ? 'border-[#d29e02] bg-[#f2efe3] text-black'
+                    : 'border-[#2b4564] bg-[#dee4e9]'
+                }`}
+              >
+                <div>
+                  <h3 className="mb-1.5 text-xl font-bold">
+                    {index + 1}. {entry.grade}
+                  </h3>
+                  <p className="text-[#315796]">{entry.points.toLocaleString()} points</p>
+                </div>
+
+                {isFirstPlace && (
+                  <span className="rounded-full bg-[#eab308] px-3 py-1.5 text-xs font-bold text-[#422006]">
+                    First Place
+                  </span>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="mx-auto my-8 max-w-2xl">
+        <h2 className="mb-4 text-2xl font-bold">Recent Points</h2>
+
+        <div className="space-y-2.5">
+          {recentPoints.map((activity) => (
+            <div
+              key={`${activity.grade}-${activity.time}-${activity.reason}`}
+              className="flex flex-col justify-between gap-3 rounded-xl border border-[#2f3675] bg-[#dee4e9] p-4 sm:flex-row sm:items-center"
+            >
+              <strong>{activity.grade}</strong>
+              <span>{activity.points} points</span>
+              <span>{activity.reason}</span>
+              <span className="text-sm text-slate-600">{activity.time}</span>
             </div>
-
-            {index === 0 && <span className="leader-label">First Place</span>}
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
-      <section className="recent-points">
-        <h2>Recent Points</h2>
-        {recentPoints.map((activity) => (
-          <div className="activity-card" key={activity.grade}>
-            <strong>{activity.grade}</strong>
-            <span>{activity.points} points</span>
-            <span>{activity.reason}</span>
-            <span>{activity.time}</span>
-          </div>
-        ))}
-      </section>
-
-      <p>
+      <p className="mx-auto mt-7 max-w-5xl text-sm text-slate-500">
         Backend says: {status === 'loading' && <em>loading…</em>}
         {status === 'ok' && <strong>{message}</strong>}
         {status === 'error' && (
-          <span className="error">could not reach the backend. Is Flask running?</span>
+          <span className="text-[#c0392b]">could not reach the backend. Is Flask running?</span>
         )}
       </p>
     </main>
